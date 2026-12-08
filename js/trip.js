@@ -21,8 +21,7 @@
   /* ----- Trip planner UI (ARCHITECTURE.md section 12) -----
    Everything lives in memory: no localStorage key, nothing is written to prefs, and nothing here touches the 15 s refresh or the
    vehicle markers. Routing and Indego requests are made by planTrips (js/planner.js, through the Worker); this file only calls it,
-   and hands it a cancel handle (trip.ctx) that Clear trip and a new plan use to abandon the old plan's requests. The map drawing
-   is one Leaflet layer group, separate from `markers`. */
+   and hands it a cancel handle (trip.ctx, below) that Clear trip and a new plan use to abandon the old plan's requests. */
   var tripLayer = L.layerGroup().addTo(map);
   var NO_MATCH =
     'No match for that address. Try adding a cross street or a ZIP code.'; /* the same words as js/panel.js and js/boardadd.js */
@@ -82,14 +81,11 @@
   });
   function tripRenderPlaces() {
     var h = state.places.home,
-      chips = $('#tripChips');
-    $('#tripFromHome').hidden = !h;
-    $('#tripToHome').hidden = !h;
+      chips = $('#tripChips'),
+      all = [];
+    $('#tripFromHome').hidden = $('#tripToHome').hidden = $('#btnHome').hidden = !h; /* 15.7: home-only */
     if (h) $('#btnHome').removeAttribute('aria-disabled');
-    else $('#btnHome').setAttribute('aria-disabled', 'true');
-    $('#btnHome').title = h ? '' : 'Set a Home in More first';
     chips.replaceChildren();
-    var all = [];
     if (h) all.push({ label: 'Home', p: h, title: 'Home: ' + h.name });
     state.places.list.forEach(function (p) {
       all.push({ label: p.name, p: p, title: p.name });
