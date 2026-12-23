@@ -1,5 +1,6 @@
 tests/out/
-.claude/
+.claude/*
+!.claude/skills/
 __pycache__/
 node_modules/
 *.pyc
